@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefHeight="640.0" prefWidth="1020.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="org.bodegatoscana.controller.ListaController">
+    <top>
+        <VBox styleClass="header-bar" spacing="4.0">
+            <Label styleClass="header-title" text="Bodega Toscana — Control Logístico de Pallets" />
+            <Label styleClass="header-subtitle" text="Gestión de recepción, almacenaje, despacho y valorización automática de bebestibles" />
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="14.0">
+            <padding>
+                <Insets bottom="20.0" left="24.0" right="24.0" top="20.0" />
+            </padding>
+
+            <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="card-panel">
+                <Label text="Buscar:" style="-fx-font-weight: bold;" />
+                <TextField fx:id="txtBuscar" prefWidth="320.0" promptText="Filtrar por SSCC, marca, tipo, proveedor o estado..." />
+                <Region HBox.hgrow="ALWAYS" />
+                <Label fx:id="lblResumen" text="Total registros: 0" style="-fx-font-weight: bold; -fx-text-fill: #2d3748;" />
+            </HBox>
+
+            <TableView fx:id="tablaPallets" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colSscc" prefWidth="155.0" text="Código SSCC" />
+                    <TableColumn fx:id="colTipo" prefWidth="90.0" text="Tipo" />
+                    <TableColumn fx:id="colMarca" prefWidth="150.0" text="Marca" />
+                    <TableColumn fx:id="colAnio" prefWidth="70.0" text="Año" />
+                    <TableColumn fx:id="colCajas" prefWidth="75.0" text="Cajas" />
+                    <TableColumn fx:id="colProveedor" prefWidth="175.0" text="Proveedor" />
+                    <TableColumn fx:id="colEstado" prefWidth="115.0" text="Estado" />
+                    <TableColumn fx:id="colValorizacion" prefWidth="130.0" text="Valorización ($)" />
+                </columns>
+                <columnResizePolicy>
+                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                </columnResizePolicy>
+            </TableView>
+
+            <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="info-box">
+                <Label text="Condición de almacenaje (Almacenable):" style="-fx-font-weight: bold;" />
+                <Label fx:id="lblCondicionAlmacenaje" text="Seleccione un pallet en la tabla para ver su requerimiento térmico y de resguardo." wrapText="true" />
+            </HBox>
+
+            <HBox alignment="CENTER_RIGHT" spacing="12.0">
+                <Button onAction="#onNuevoPallet" styleClass="btn-primary" text="+ Nuevo Pallet" />
+                <Button onAction="#onEditarPallet" styleClass="btn-secondary" text="Editar Seleccionado" />
+                <Button onAction="#onEliminarPallet" styleClass="btn-danger" text="Eliminar Seleccionado" />
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>

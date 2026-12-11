@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefHeight="660.0" prefWidth="760.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="org.bodegatoscana.controller.FormController">
+    <top>
+        <VBox styleClass="header-bar" spacing="4.0">
+            <Label fx:id="lblTituloFormulario" styleClass="header-title" text="Registrar Nuevo Pallet" />
+            <Label styleClass="header-subtitle" text="Complete los datos del proveedor, identificación SSCC y especificaciones del bebestible" />
+        </VBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true" style="-fx-background-color: transparent;">
+            <content>
+                <VBox spacing="16.0">
+                    <padding>
+                        <Insets bottom="20.0" left="24.0" right="24.0" top="20.0" />
+                    </padding>
+
+                    <!-- Sección 1: Proveedor -->
+                    <VBox spacing="10.0" styleClass="card-panel">
+                        <Label text="1. Datos del Proveedor (Viña / Destilería)" style="-fx-font-weight: bold; -fx-font-size: 14px;" />
+                        <GridPane hgap="12.0" vgap="10.0">
+                            <columnConstraints>
+                                <ColumnConstraints prefWidth="160.0" />
+                                <ColumnConstraints hgrow="ALWAYS" />
+                            </columnConstraints>
+
+                            <Label text="Proveedor existente:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                            <ComboBox fx:id="cmbProveedorExistente" maxWidth="Infinity" promptText="Seleccione un proveedor guardado o ingrese uno nuevo..." GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                            <Label text="RUT Proveedor (*):" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                            <TextField fx:id="txtRutProveedor" promptText="Ej: 76123456-K" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                            <Label text="Razón Social (*):" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                            <TextField fx:id="txtRazonSocial" promptText="Ej: Viña Santa Rita S.A." GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                            <Label text="Teléfono (9 dígitos) (*):" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                            <TextField fx:id="txtTelefono" promptText="Ej: 987654321" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                        </GridPane>
+                    </VBox>
+
+                    <!-- Sección 2: Datos Comunes del Pallet -->
+                    <VBox spacing="10.0" styleClass="card-panel">
+                        <Label text="2. Datos Generales del Pallet" style="-fx-font-weight: bold; -fx-font-size: 14px;" />
+                        <GridPane hgap="12.0" vgap="10.0">
+                            <columnConstraints>
+                                <ColumnConstraints prefWidth="160.0" />
+                                <ColumnConstraints hgrow="ALWAYS" />
+                            </columnConstraints>
+
+                            <Label text="Código SSCC (18 dígitos) (*):" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                            <TextField fx:id="txtSscc" promptText="Ej: 178043200072792976" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                            <Label text="Tipo de Bebestible (*):" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                            <ComboBox fx:id="cmbTipo" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                            <Label text="Marca Comercial (*):" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                            <TextField fx:id="txtMarca" promptText="Ej: Casillero del Diablo" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                            <Label text="Año Producción (1950-Actual) (*):" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                            <TextField fx:id="txtAnio" promptText="Ej: 2023" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+                            <Label text="Cantidad de Cajas (1-120) (*):" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                            <TextField fx:id="txtCajas" promptText="Ej: 40" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+
+                            <Label text="Estado Logístico (*):" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+                            <ComboBox fx:id="cmbEstado" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                        </GridPane>
+                    </VBox>
+
+                    <!-- Sección 3: Datos Específicos según Tipo -->
+                    <VBox spacing="10.0" styleClass="card-panel">
+                        <Label text="3. Especificaciones Técnicas del Producto" style="-fx-font-weight: bold; -fx-font-size: 14px;" />
+
+                        <GridPane fx:id="panelVino" hgap="12.0" vgap="10.0">
+                            <columnConstraints>
+                                <ColumnConstraints prefWidth="160.0" />
+                                <ColumnConstraints hgrow="ALWAYS" />
+                            </columnConstraints>
+                            <Label text="Cepa (*):" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                            <ComboBox fx:id="cmbCepa" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                            <Label text="Tonalidad (*):" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                            <ComboBox fx:id="cmbTonalidad" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                        </GridPane>
+
+                        <GridPane fx:id="panelDestilado" hgap="12.0" vgap="10.0" visible="false" managed="false">
+                            <columnConstraints>
+                                <ColumnConstraints prefWidth="160.0" />
+                                <ColumnConstraints hgrow="ALWAYS" />
+                            </columnConstraints>
+                            <Label text="Grado Alcohólico (15.0 - 60.0) (*):" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                            <TextField fx:id="txtGradoAlcoholico" promptText="Ej: 40.0" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                            <Label text="Sabor (*):" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                            <ComboBox fx:id="cmbSabor" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                        </GridPane>
+                    </VBox>
+
+                    <HBox alignment="CENTER_RIGHT" spacing="12.0">
+                        <Button onAction="#onCancelar" styleClass="btn-secondary" text="Cancelar" />
+                        <Button onAction="#onGuardar" styleClass="btn-primary" text="Guardar Pallet" />
+                    </HBox>
+                </VBox>
+            </content>
+        </ScrollPane>
+    </center>
+</BorderPane>

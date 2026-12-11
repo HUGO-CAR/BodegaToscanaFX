@@ -1,0 +1,141 @@
+/* =========================================================
+   BODEGA TOSCANA — Paleta Cava, Barrica y Pergamino
+   ========================================================= */
+
+.root {
+    -fx-font-family: "Segoe UI", "Roboto", sans-serif;
+    -fx-background-color: #faf7f2; /* Pergamino cálido */
+    -fx-text-fill: #2b1d19;
+}
+
+/* Barra superior estilo cava de roble y vino tinto */
+.header-bar {
+    -fx-background-color: linear-gradient(to right, #3b0d1c, #59162b);
+    -fx-border-color: #b8863b; /* Filete dorado barrica */
+    -fx-border-width: 0 0 3 0;
+    -fx-padding: 18 24 18 24;
+}
+
+.header-title {
+    -fx-text-fill: #fdf8f0;
+    -fx-font-size: 21px;
+    -fx-font-weight: bold;
+}
+
+.header-subtitle {
+    -fx-text-fill: #e3ceb0; /* Dorado suave */
+    -fx-font-size: 12.5px;
+}
+
+/* Tarjetas contenedoras */
+.card-panel {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 8;
+    -fx-border-color: #dfd3c3;
+    -fx-border-radius: 8;
+    -fx-padding: 18;
+    -fx-effect: dropshadow(three-pass-box, rgba(59, 13, 28, 0.06), 8, 0, 0, 2);
+}
+
+/* Campos de texto y selectores */
+.text-field, .combo-box {
+    -fx-background-color: #fffdf9;
+    -fx-border-color: #cbbba6;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+    -fx-padding: 6 10 6 10;
+}
+
+.text-field:focused, .combo-box:focused {
+    -fx-border-color: #6b1d35;
+    -fx-border-width: 1.5;
+}
+
+/* Tabla de pallets */
+.table-view {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #dfd3c3;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #4a1525;
+    -fx-background-radius: 7 7 0 0;
+}
+
+.table-view .column-header {
+    -fx-background-color: transparent;
+    -fx-padding: 8 6 8 6;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #fdf8f0;
+    -fx-font-weight: bold;
+    -fx-font-size: 12.5px;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: #fcfaf6;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #f3dfe4; /* Vino rosado suave al seleccionar */
+    -fx-text-fill: #2b1d19;
+}
+
+.table-row-cell:selected .text {
+    -fx-fill: #2b1d19;
+    -fx-font-weight: bold;
+}
+
+/* Caja informativa de condición de almacenaje (Interfaz Almacenable) */
+.info-box {
+    -fx-background-color: #f4ece1; /* Tono barrica / corcho claro */
+    -fx-border-color: #c9a87c;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 11 15 11 15;
+}
+
+/* Botón Principal: Vino Cabernet */
+.btn-primary {
+    -fx-background-color: #6b1d35;
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6;
+    -fx-padding: 9 18 9 18;
+    -fx-cursor: hand;
+}
+
+.btn-primary:hover {
+    -fx-background-color: #852442;
+}
+
+/* Botón Secundario: Roble / Bronce tostado */
+.btn-secondary {
+    -fx-background-color: #8c5e2a;
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6;
+    -fx-padding: 9 18 9 18;
+    -fx-cursor: hand;
+}
+
+.btn-secondary:hover {
+    -fx-background-color: #a67134;
+}
+
+/* Botón Peligro / Eliminar: Terracota oscuro */
+.btn-danger {
+    -fx-background-color: #a82828;
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6;
+    -fx-padding: 9 18 9 18;
+    -fx-cursor: hand;
+}
+
+.btn-danger:hover {
+    -fx-background-color: #c43131;
+}
