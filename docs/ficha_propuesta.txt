@@ -1,0 +1,25 @@
+Ficha de propuesta (completar y entregar al docente):
+
+• Integrantes: Claudio Escobar, Benjamín Muñoz, Hugo Carrasco.
+
+• Nombre del negocio y descripción en tres a cinco líneas: Bodega Toscana. Es una bodega logística que recibe y almacena pallets de bebestibles provenientes de distintas viñas y destilerías. Actualmente el control de ingreso se realiza de forma manual, lo que genera errores en la valorización del inventario y descontrol de stock. La aplicación de escritorio permitirá registrar los pallets que ingresan a bodega, controlar su estado logístico y calcular automáticamente la valorización de cada carga según sus cajas.
+
+• Elemento principal, sus datos comunes y sus tipos, con los datos propios de cada tipo y su rango o lista de opciones (C1):
+Elemento principal: Pallet de Bebestibles.
+Datos comunes: Marca comercial (texto obligatorio), año de cosecha/producción (entre 1950 y el año actual) y cantidad de cajas en el pallet (entre 1 y 120 cajas).
+Tipo 1 - Vino: Cepa (lista cerrada: Cabernet Sauvignon, Carmenere, Merlot, Sauvignon Blanc) y tonalidad (lista cerrada: Tinto, Blanco, Rosé).
+Tipo 2 - Destilado: Grado alcohólico (entre 15,0° y 60,0°) y sabor (lista cerrada: Neutro, Cítrico, Herbal, Especiado).
+
+• Valor calculado y regla de cálculo de cada tipo (C2): Valorización total del pallet (en pesos chilenos).
+- Vino: $12.000 por caja si es Tinto, $13.000 por caja si es Rosé y $14.000 por caja si es Blanco, multiplicado por la cantidad de cajas; si el pallet supera las 30 cajas (31 o más), se aplica un descuento del 10% sobre el total.
+- Destilado: $28.000 por caja si es sabor Neutro y $32.000 por caja si tiene sabor agregado (Cítrico, Herbal o Especiado), multiplicado por la cantidad de cajas; si el pallet supera las 30 cajas (31 o más), se aplica un descuento del 15% sobre el total.
+
+• Comportamiento común y tipos que lo comparten (C3): Interfaz Almacenable con el método obtenerCondicionAlmacenaje(), implementada por Vino y Destilado, que devuelve las indicaciones de temperatura y resguardo requeridas en bodega según el tipo de bebida.
+
+• Entidad relacionada y sus datos (C4): Proveedor (Viña/Destilería), con RUT (formato válido), nombre o razón social (texto obligatorio) y teléfono (9 dígitos). Un proveedor puede abastecer múltiples pallets en bodega.
+
+• Identificador único: formato y dos ejemplos válidos (C5): Código numérico de pallet (estándar logístico SSCC) de exactamente 18 dígitos numéricos, único e inmutable una vez registrado. Ejemplos válidos: 178043200072792976, 178043200084512034.
+
+• Valores del estado, en orden (C6): Recepcionado, Almacenado y Despachado (en ese orden; todo pallet se registra inicialmente en Recepcionado).
+
+• Para las variantes: límite de elementos por entidad relacionada (R2) y capacidad máxima de cada tipo (R3): Máximo 5 pallets activos por Proveedor (R2), y capacidad máxima en bodega de 20 pallets de Vino y 15 pallets de Destilado que no estén en estado Despachado (R3).
